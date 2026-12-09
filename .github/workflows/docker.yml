@@ -19,11 +19,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Resolve image tags
+      - name: Resolve Go version
         run: |
           GO_VERSION="$(docker run --rm docker.io/library/golang:1-trixie go version | sed 's/^go version go//; s/ .*//')"
-          echo "GO_MAJOR=${GO_VERSION%%.*}" >> "$GITHUB_ENV"
-          echo "GO_MINOR=${GO_VERSION%.*}" >> "$GITHUB_ENV"
           echo "GO_FULL=${GO_VERSION}" >> "$GITHUB_ENV"
 
       - name: Set up QEMU
@@ -42,6 +40,19 @@ jobs:
       - name: Lowercase repository name
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          labels: |
+            org.opencontainers.image.description=Docker image for building Go applications in Forgejo/Gitea Actions with golangci-lint, buf, protoc, Node.js and Prettier
+            org.opencontainers.image.licenses=MIT
+          tags: |
+            type=semver,pattern={{version}},value=${{ env.GO_FULL }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ env.GO_FULL }}
+            type=semver,pattern={{major}},value=${{ env.GO_FULL }}
+
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
@@ -49,11 +60,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           provenance: false
-          tags: |
-            ${{ env.IMAGE }}:latest
-            ${{ env.IMAGE }}:${{ env.GO_MAJOR }}
-            ${{ env.IMAGE }}:${{ env.GO_MINOR }}
-            ${{ env.IMAGE }}:${{ env.GO_FULL }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

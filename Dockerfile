@@ -32,9 +32,4 @@ RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
  && npm install -g --allow-scripts=@bufbuild/buf prettier @bufbuild/buf \
  && rm -rf /root/.npm
 
-LABEL org.opencontainers.image.title="go" \
-      org.opencontainers.image.source="https://github.com/micromaniacs/go" \
-      org.opencontainers.image.description="Docker image for building Go applications in Forgejo/Gitea Actions with golangci-lint, Node.js and Prettier" \
-      org.opencontainers.image.licenses="MIT"
-
 WORKDIR /tmp
