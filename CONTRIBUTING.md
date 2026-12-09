@@ -10,8 +10,8 @@
 ## Development
 
 - Tool versions track the latest available releases. The image follows the
-  Go 1 series; CI derives the major, minor and full version tags from the Go
-  version in the base image.
+  Go 1 series; CI derives the image tags from the Go version in the base
+  image with `docker/metadata-action`.
 - Format changed Markdown and YAML files with Prettier:
 
   ```sh
