@@ -25,6 +25,12 @@ Published to GHCR as `ghcr.io/micromaniacs/go`:
   latest available versions of the other tools
 - Rebuilt daily at 03:00 UTC via CI (also manually triggerable)
 
+## Development
+
+Run `make build` to build `ghcr.io/micromaniacs/go:local` and `make smoke` to
+run every bundled tool in it; `make check` verifies the Markdown formatting. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE)
